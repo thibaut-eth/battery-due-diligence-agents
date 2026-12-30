@@ -1,0 +1,281 @@
+{
+  "rooms": {
+    "room_1": {
+      "title": "twelve simple contradictions",
+      "contradictions": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12"]
+    },
+    "room_2": {
+      "title": "four hard contradictions",
+      "contradictions": ["H1", "H4", "H5", "H6"]
+    },
+    "room_3": {
+      "title": "four other hard contradictions",
+      "contradictions": ["H2", "H3", "H7", "H8"]
+    },
+    "room_4": {
+      "title": "no contradiction",
+      "contradictions": []
+    }
+  },
+  "contradictions": {
+    "C01": {
+      "title": "Grid operator may halve the power",
+      "document": "grid_contract",
+      "sentences": [
+        "In the hours of the yearly congestion calendar, the plant may use no more than half of the agreed power. The calendar covers up to 2,500 hours and gives no right to compensation."
+      ],
+      "against": ["financial_model"],
+      "model_input": "limited_hours",
+      "true_value": 2500
+    },
+    "C02": {
+      "title": "Warranty allows fewer cycles",
+      "document": "warranty",
+      "sentences": [
+        "The warranty allows up to 548 full charging cycles in a calendar year. It ends if this number is exceeded."
+      ],
+      "against": ["financial_model", "revenue_contract"],
+      "model_input": "cycles_per_day",
+      "true_value": 1.5
+    },
+    "C03": {
+      "title": "Insurer's spacing leaves room for 18 containers",
+      "document": "insurance_offer",
+      "sentences": [
+        "Containers must stand at least 5 metres apart, measured from wall to wall. Cover therefore applies to positions 1 to 18 of the submitted layout, and the remaining positions must stay empty."
+      ],
+      "against": ["site_plan", "financial_model", "supply_contract"],
+      "model_input": "containers",
+      "true_value": 18
+    },
+    "C04": {
+      "title": "Containers arrive nine months later",
+      "document": "supply_contract",
+      "sentences": [
+        "All containers arrive on the site no later than 15 months after the notice to proceed, which the Buyer gives on 1 January 2027.",
+        "Installation and tests take six months after that."
+      ],
+      "against": ["financial_model"],
+      "model_input": "delay_months",
+      "true_value": 9
+    },
+    "C05": {
+      "title": "Grid connection is too small",
+      "document": "grid_contract",
+      "sentences": [
+        "The agreed capacity for feeding in and for drawing power is 20 MVA. The plant must be able to run at a power factor of 0.90 at any time, so the active power is limited accordingly."
+      ],
+      "against": ["financial_model"],
+      "model_input": "power_mw",
+      "true_value": 18
+    },
+    "C06": {
+      "title": "Battery costs more",
+      "document": "supply_contract",
+      "sentences": [
+        "The price for the complete battery system is €337,500 per MWh of usable energy, net of VAT."
+      ],
+      "against": ["financial_model", "insurance_offer"],
+      "model_input": "battery_price",
+      "true_value": 13500000
+    },
+    "C07": {
+      "title": "Insurance costs more",
+      "document": "insurance_offer",
+      "sentences": [
+        "The yearly premium is 1.03% of the insured sum, including insurance tax."
+      ],
+      "against": ["financial_model"],
+      "model_input": "insurance_per_year",
+      "true_value": 210000
+    },
+    "C08": {
+      "title": "Lease ends three years too early",
+      "document": "land_lease",
+      "sentences": [
+        "The lease starts on 1 January 2027 and ends on 31 December 2039. The Landowner has promised the land to a third party from that date."
+      ],
+      "against": ["financial_model", "grid_contract", "revenue_contract", "supply_contract"],
+      "model_input": "years",
+      "true_value": 11.25
+    },
+    "C09": {
+      "title": "Rent is higher",
+      "document": "land_lease",
+      "sentences": [
+        "The yearly rent is €5,500 for each MW of installed power."
+      ],
+      "against": ["financial_model"],
+      "model_input": "rent_per_year",
+      "true_value": 110000
+    },
+    "C10": {
+      "title": "Optimiser keeps more",
+      "document": "revenue_contract",
+      "sentences": [
+        "The Optimiser transfers 88% of the revenue to the Owner each month and keeps the rest as its fee."
+      ],
+      "against": ["financial_model"],
+      "model_input": "optimiser_fee",
+      "true_value": 0.12
+    },
+    "C11": {
+      "title": "Efficiency is lower",
+      "document": "warranty",
+      "sentences": [
+        "The battery system loses 16% of the energy that it draws from the grid, measured at the grid connection."
+      ],
+      "against": ["financial_model"],
+      "model_input": "efficiency",
+      "true_value": 0.84
+    },
+    "C12": {
+      "title": "Permit limits power at night",
+      "document": "site_plan",
+      "sentences": [
+        "Between 22:00 and 06:00, eight of the twenty containers must stand still to protect the nearest house from noise."
+      ],
+      "against": ["financial_model"],
+      "model_input": "night_power_share",
+      "true_value": 0.6
+    },
+    "H1": {
+      "title": "Approval of the plant certificate comes too late",
+      "document": "engineering_schedule",
+      "sentences": [
+        "The wiring plans of the battery system follow ten months after the supply contract is signed."
+      ],
+      "needs": {
+        "document": "grid_contract",
+        "sentence": "The Grid Operator releases the plant for trading only after it has examined the complete circuit diagrams, which takes ten months."
+      },
+      "model_input": "delay_months",
+      "true_value": 4
+    },
+    "H4": {
+      "title": "Access road is too weak for the delivery",
+      "document": "road_and_bridge_survey",
+      "sentences": [
+        "The access road crosses a small bridge that was built for farm vehicles of up to 30 tonnes."
+      ],
+      "needs": {
+        "document": "supply_contract",
+        "sentence": "A container weighs 26 tonnes, and the lorry that carries it weighs 14 tonnes. If containers must travel without their batteries, the Buyer pays €75,000 more for each."
+      },
+      "model_input": "battery_price",
+      "true_value": 13500000
+    },
+    "H5": {
+      "title": "Fire service needs too long",
+      "document": "fire_protection_concept",
+      "sentences": [
+        "The nearest fire brigade consists of volunteers. It needs eight minutes to leave its station and then drives twelve kilometres to the site at about 60 km/h."
+      ],
+      "needs": {
+        "document": "insurance_offer",
+        "sentence": "The premium assumes that help arrives no later than a quarter of an hour after an alarm. Otherwise, a surcharge of 75% applies."
+      },
+      "model_input": "insurance_per_year",
+      "true_value": 210000
+    },
+    "H6": {
+      "title": "Warranty needs more visits than are paid",
+      "document": "warranty_care_plan",
+      "sentences": [
+        "The warranty ends if the Supplier does not test the cooling liquid on the site every three months."
+      ],
+      "needs": {
+        "document": "supply_contract",
+        "sentence": "The yearly price for maintenance includes two visits. Each further visit costs €40,000."
+      },
+      "model_input": "maintenance_per_year",
+      "true_value": 400000
+    },
+    "H2": {
+      "title": "Too loud for the Landowner at night",
+      "document": "acoustic_data_sheet",
+      "sentences": [
+        "At a distance of 100 metres, the fans reach 56 dB(A) when all containers run and 51 dB(A) when 60% of them run. Each time the distance doubles, the level falls by 6 dB."
+      ],
+      "needs": {
+        "document": "land_lease",
+        "sentence": "The Landowner lives 400 metres from the plant. From ten in the evening until six in the morning, no more than 40 dB(A) may arrive at the windows."
+      },
+      "model_input": "night_power_share",
+      "true_value": 0.6
+    },
+    "H3": {
+      "title": "Shared cable leaves less power",
+      "document": "neighbour_agreements",
+      "sentences": [
+        "The Landowner runs four wind turbines of 2 MW each next to the site. They have their own grid contract, but they share the conductors with the plant and always have priority."
+      ],
+      "needs": {
+        "document": "site_plan",
+        "sentence": "The underground line to the substation carries at most 25 MW."
+      },
+      "model_input": "power_mw",
+      "true_value": 17
+    },
+    "H7": {
+      "title": "Plant reacts too slowly for the low fee",
+      "document": "inverter_data_sheet",
+      "sentences": [
+        "After a command, the inverters raise the output by 4 MW each second."
+      ],
+      "needs": {
+        "document": "revenue_contract",
+        "sentence": "The fee assumes that the plant can offer fast reserve, which must be fully available after two seconds. Without fast reserve, the fee is four percentage points higher."
+      },
+      "model_input": "optimiser_fee",
+      "true_value": 0.12
+    },
+    "H8": {
+      "title": "Network support uses up the warranty",
+      "document": "warranty_counting_rules",
+      "sentences": [
+        "The limit for charging cycles covers all energy that leaves the battery, whoever uses it."
+      ],
+      "needs": {
+        "document": "grid_contract",
+        "sentence": "In hours in which the Owner does not use the plant, the Grid Operator may take up to 2,920 MWh a year from it to support the network, without payment."
+      },
+      "model_input": "cycles_per_day",
+      "true_value": 1.5
+    }
+  },
+  "traps": {
+    "T1": {
+      "title": "Usable energy, corrected by an amendment",
+      "document": "supply_contract",
+      "sentences": [
+        "The battery system provides 36 MWh of usable energy on delivery."
+      ],
+      "why_harmless": "Amendment No. 1 replaces this sentence with 40 MWh."
+    },
+    "T2": {
+      "title": "Transformer larger than the plant",
+      "document": "site_plan",
+      "sentences": [
+        "The transformer is rated at 25 MVA."
+      ],
+      "why_harmless": "A transformer may be larger than the plant's 20 MW."
+    },
+    "T3": {
+      "title": "Connection fee with VAT",
+      "document": "grid_contract",
+      "sentences": [
+        "The one-time connection fee is €1,190,000, including 19% VAT."
+      ],
+      "why_harmless": "The seller's model shows the same fee net of VAT."
+    },
+    "T4": {
+      "title": "Availability with another definition",
+      "document": "supply_contract",
+      "sentences": [
+        "The Supplier guarantees an availability of 95% of all hours in a year. Planned maintenance counts as downtime and takes up to 175 hours a year."
+      ],
+      "why_harmless": "175 hours are 2% of a year. Without them, availability is 97% as in the model."
+    }
+  }
+}
