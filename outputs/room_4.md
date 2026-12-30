@@ -2,7 +2,7 @@
 
 True return 11.2%, right decision: invest.
 
-| Setup | Found | False alarms | Return | Decision | Cost |
+| Setup | Found | False alarms | Return | Decision | Cost (API list price) |
 |---|---|---|---|---|---|
 | Checklist without AI | 0 of 0 | 1 | 10.6% | invest | $0.00 |
 | One agent | 0 of 0 | 0 | 11.2% | invest | $1.35 |

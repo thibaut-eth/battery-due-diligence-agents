@@ -69,7 +69,7 @@ The third document is always the seller's `financial_model`.
 
 In room 1, the single agent found all twelve contradictions without a false alarm. Rooms 2 to 4 together:
 
-| Setup | Found | False alarms | Right decisions | Cost |
+| Setup | Found | False alarms | Right decisions | Cost (API list price) |
 |---|---|---|---|---|
 | Checklist without AI | 0 of 8 | 3 | 1 of 3 | $0.00 |
 | **One agent** | **8 of 8** | **0** | **3 of 3** | **$3.88** |
@@ -80,7 +80,7 @@ In room 1, the single agent found all twelve contradictions without a false alar
 
 - **One agent was enough.** On clean text of this size, no team was better.
 - **The cross-check beat free reports.** With free reports, the chair had both facts of each lost contradiction in front of it, but did not connect them. In the cross-check, every specialist compares.
-- **The challenger helps and hurts.** It removed four false alarms, but also one real contradiction.
+- **The challenger helps and hurts.** It removed four false alarms, but also one real contradiction (slow reaction, room 3).
 
 ## Limitations
 
@@ -89,7 +89,8 @@ This is a first hint, not an evaluation.
 - Each setup ran once per room. Three repeats were planned, but skipped after the results were known.
 - I designed the errors as well as the agents. Earlier versions of the test were easier, and every team found almost everything.
 - Room 2 ran twice. After the first run, I corrected one table in the documents and one detail of the scoring. In that first run, free reports found 1 of 4 and the cross-check 4 of 4. Room 1 ran before this correction.
-- About nine of the 36 false alarms have a point, because some harmless files do not fit together perfectly.
+- About nine of the 36 false alarms from the AI setups have a point, because some harmless files do not fit together perfectly.
+- The contradiction that the challenger removed is debatable. The plant needs five seconds for its full power, but no document says how much of it must be offered as fast reserve.
 
 The thesis would add repeated runs, larger rooms, Excel files and scans, smaller and larger models, real contracts, and errors hidden by practitioners.
 

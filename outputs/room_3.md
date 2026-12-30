@@ -2,7 +2,7 @@
 
 True return -0.1%, right decision: reject.
 
-| Setup | Found | False alarms | Return | Decision | Cost |
+| Setup | Found | False alarms | Return | Decision | Cost (API list price) |
 |---|---|---|---|---|---|
 | Checklist without AI | 0 of 4 | 1 | 10.6% | invest (wrong) | $0.00 |
 | One agent | 4 of 4 | 0 | -0.1% | reject | $1.21 |

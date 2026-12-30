@@ -34,7 +34,7 @@ def run(room, llm) -> list:
 
 
 def table(scores: list) -> str:
-    lines = ["| Setup | Found | False alarms | Return | Decision | Cost |", "|---|---|---|---|---|---|"]
+    lines = ["| Setup | Found | False alarms | Return | Decision | Cost (API list price) |", "|---|---|---|---|---|---|"]
     lines += [f"| {NAMES[s['setup']]} | {s['found']} of {s['planted']} | {s['false_alarms']} | {s['return']}% | "
               f"{s['decision']}{'' if s['decision_right'] else ' (wrong)'} | ${s['cost']:.2f} |" for s in scores]
     return "\n".join(lines)
