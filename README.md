@@ -1,6 +1,6 @@
 # Who Finds the Flaw That Kills the Deal? – Proof of Concept
 
-**Can AI agents find contradictions that are spread over many documents?** This repository is a small proof of concept for a master's thesis proposal at the ETH Zurich Agentic Systems Lab. A team of agents checks the documents of a battery storage project, corrects the seller's financial model and recommends to invest, renegotiate or reject. The same task is given to a single agent, so that the comparison shows whether a team is worth it.
+**Can AI agents find contradictions that are spread over many documents?** This repository is a small test bench for a master's thesis proposal at the ETH Zurich Agentic Systems Lab. It gives the same data room of a battery storage project to a single agent and to different teams of agents, and measures who finds the contradictions. Every setup also corrects the seller's financial model and recommends to invest, renegotiate or reject.
 
 ## The problem
 
